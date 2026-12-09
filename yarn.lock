@@ -4730,7 +4730,7 @@ __metadata:
     eslint-plugin-perfectionist: "npm:^5.11.1"
     eslint-plugin-regexp: "npm:^3.3.0"
     eslint-plugin-rxjs-angular-x: "npm:^1.0.1"
-    eslint-plugin-rxjs-x: "npm:^1.0.6"
+    eslint-plugin-rxjs-x: "npm:^1.0.8"
     eslint-plugin-unicorn: "npm:^64.0.0"
     globals: "npm:^17.12.0"
     jsdom: "npm:^29.1.1"
@@ -6353,9 +6353,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-rxjs-x@npm:^1.0.6":
-  version: 1.0.6
-  resolution: "eslint-plugin-rxjs-x@npm:1.0.6"
+"eslint-plugin-rxjs-x@npm:^1.0.8":
+  version: 1.0.8
+  resolution: "eslint-plugin-rxjs-x@npm:1.0.8"
   dependencies:
     "@typescript-eslint/utils": "npm:^8.58.0"
     decamelize: "npm:^6.0.1"
@@ -6370,7 +6370,7 @@ __metadata:
   peerDependenciesMeta:
     rxjs:
       optional: true
-  checksum: 10c0/c44909b07e2050c19d48da2c75883db73f607083205c12631c8d1fb644f164ff567c7eed604ea58838fd2f5b3a96fe72041f8f73ee0aaa71f77797cefbfb89bb
+  checksum: 10c0/bf9154cf5bdb816820ecd1ca4fe86b2416faa5178f1d9a901d511613f91505400c5c344f52c31048230be5b7379533521ae3fd419d0a1d480e89b87384aec6cb
   languageName: node
   linkType: hard
 
