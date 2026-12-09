@@ -36,7 +36,7 @@ describe('JsonLdBlogPostingComponent', () => {
   it('should generate valid JSON-LD', () => {
     const jsonLdScriptElement = fixture.nativeElement as HTMLScriptElement;
 
-    expect(jsonLdScriptElement.getHTML()).toContain('<script type="application/ld+json">');
+    expect(jsonLdScriptElement.innerHTML).toContain('<script type="application/ld+json">');
 
     const jsonLd = JSON.parse(jsonLdScriptElement.textContent) as Record<string, unknown>;
 

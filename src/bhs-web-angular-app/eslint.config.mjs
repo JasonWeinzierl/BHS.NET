@@ -405,6 +405,9 @@ export default defineConfig(gitignore(), {
 
     // Mock classes with objects.
     '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
+
+    // jsdom doesn't implement everything.
+    'unicorn/prefer-dom-node-html-methods': 'off',
   },
   // #endregion Unit tests
 }, {

@@ -64,7 +64,7 @@
     "eslint-plugin-rxjs-x": "^1.0.8",
     "eslint-plugin-unicorn": "^80.0.0",
     "globals": "^17.15.0",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.0.1",
     "jsonc-eslint-parser": "^3.3.2",
     "merge-partially": "^2.0.2",
     "postcss": "^8.5.34",
