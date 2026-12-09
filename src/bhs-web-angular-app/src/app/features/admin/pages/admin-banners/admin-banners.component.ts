@@ -55,7 +55,8 @@ export default class AdminBannersComponent {
       return;
     }
 
-    if (!confirm('Are you sure you want to hide this banner? This will disable it immediately but preserve its history.')) {
+    const didConfirm = confirm('Are you sure you want to hide this banner? This will disable it immediately but preserve its history.');
+    if (!didConfirm) {
       return;
     }
 

@@ -22,7 +22,7 @@ describe('EntryAlbumComponent', () => {
       slug: 'album-one',
       photos: [{
         id: 'photo-one',
-        imagePath: 'http://example.com/photo-one.jpg',
+        imagePath: 'https://example.com/photo-one.jpg',
         datePosted: new Date(),
       }],
     });

@@ -33,7 +33,8 @@ export class HeaderComponent {
       const message = parseErrorMessage(error) ?? 'An unknown error occurred.';
       this.toastr.error(
         message,
-        'Site banners could not be loaded.');
+        'Site banners could not be loaded.',
+      );
       return of();
     }),
     switchMap(banners => this.hideSubject$.pipe(

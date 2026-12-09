@@ -16,12 +16,12 @@ class LoginRobot {
       const url = await browser.getUrl();
       if (url.startsWith(`https://${runnerEnvironment.E2E_auth0Domain}/`)) {
         return 'ready-for-login';
-      } else if (await this.isUserLoggedIn(runnerEnvironment.E2E_auth0ClientId)) {
-        return 'logged-in';
-      } else {
-        await browser.url(baseUrl + '/admin');
-        return false;
       }
+      if (await this.isUserLoggedIn(runnerEnvironment.E2E_auth0ClientId)) {
+        return 'logged-in';
+      }
+      await browser.url(baseUrl + '/admin');
+      return false;
     }, {
       timeout: 100_000,
       interval: 1800 + 400 * Math.random(),

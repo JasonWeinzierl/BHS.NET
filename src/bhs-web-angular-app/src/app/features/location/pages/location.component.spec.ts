@@ -52,7 +52,7 @@ describe('LocationComponent', () => {
 
     expect(nativeElement.querySelector('.spinner-grow')).toBeFalsy();
     expect(scheduleElement).toBeTruthy();
-    expect(scheduleElement?.textContent).toContain('Sundays from 9:00 AM\u20135:00 PM');
+    expect(scheduleElement?.textContent).toContain('Sundays from 9:00 AM\u{2013}5:00 PM');
     expect(scheduleElement?.textContent).toContain('Open January to December');
 
     expect(timeEls?.length).toBe(4);

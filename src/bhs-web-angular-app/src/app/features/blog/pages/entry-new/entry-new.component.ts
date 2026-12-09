@@ -71,6 +71,7 @@ export class EntryNewComponent {
       exhaustMap(request => this.blogService.createPost$(request)),
       map(newPost => {
         this.router.navigate(['../entry', newPost.slug], { relativeTo: this.route })
+        // eslint-disable-next-line unicorn/prefer-await
         .catch((error: unknown) => { this.routeErrorSubject$.next({ error, newPost }); });
 
         // Instead of mapping the post into the VM, just keep loading until the route changes.
@@ -84,7 +85,7 @@ export class EntryNewComponent {
       map(({ error, newPost }) => {
         let message = `An error occurred while navigating to new post '${newPost?.title ?? newPost?.slug ?? '(null)'}'.`;
         if (typeof error === 'object' && error && 'message' in error && typeof error.message === 'string') {
-          message = `${message} ${error.message}`;
+          message += ` ${error.message}`;
         }
         throw new Error(message, { cause: error });
       }),

@@ -31,6 +31,11 @@ export default defineConfig(gitignore(), {
   plugins: {
     perfectionist,
   },
+  settings: {
+    node: {
+      version: '>= 24',
+    },
+  },
   rules: {
     '@stylistic/arrow-parens': 'off',
     '@stylistic/quote-props': [
@@ -60,7 +65,7 @@ export default defineConfig(gitignore(), {
       },
     ],
 
-    'unicorn/prevent-abbreviations': [
+    'unicorn/name-replacements': [
       'error',
       {
         ignore: [
@@ -70,6 +75,8 @@ export default defineConfig(gitignore(), {
         ],
       },
     ],
+    'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+    'unicorn/consistent-class-member-order': 'off',
   },
 }, {
   files: [

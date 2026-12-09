@@ -12,16 +12,20 @@ export class SimpleGitHubActionsSummaryReporter extends WDIOReporter {
   }
 
   override onSuiteEnd(suiteStats: SuiteStats): void {
-    // eslint-disable-next-line n/no-process-env
-    if (!process.env[SUMMARY_ENV_VAR]) return;
-    if (suiteStats.parent) return;
+    if (
+      // eslint-disable-next-line n/no-process-env
+      !Object.hasOwn(process.env, SUMMARY_ENV_VAR)
+      || suiteStats.parent
+    ) return;
 
     this.pendingWrites.add(suiteStats.uid);
 
     writeSummary(suiteStats, this.runnerStat?.capabilities)
+      // eslint-disable-next-line unicorn/prefer-await
       .finally(() => {
         this.pendingWrites.delete(suiteStats.uid);
       })
+      // eslint-disable-next-line unicorn/prefer-await
       .catch((error: unknown) => {
         core.error(error as Error);
         core.error(`Failed to report test summary of suite ${suiteStats.uid} to GitHub Actions.`);
@@ -90,13 +94,14 @@ function getSuiteCapabilityLabel(
   if (typeof capBrowserName !== 'string' || typeof capPlatformName !== 'string') {
     // multi-remote.
     return '<multiple>';
-  } else if (capBrowserName) {
+  }
+  if (capBrowserName) {
     // browser.
     return capBrowserName;
-  } else if (capPlatformName) {
+  }
+  if (capPlatformName) {
     // mobile.
     return capPlatformName;
-  } else {
-    return '<unknown>';
   }
+  return '<unknown>';
 }

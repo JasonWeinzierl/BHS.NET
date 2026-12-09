@@ -14,7 +14,7 @@ export const config: WebdriverIO.Config = {
     './test/specs/**/*.ts',
   ],
 
-  // This will be overridden by wdio --baseUrl=http://example.com
+  // This will be overridden by wdio --baseUrl=https://example.com
   baseUrl: 'https://localhost:4200', // When running locally, requires the backend api and mongo database to be running.
 
   maxInstances: 10,
@@ -55,18 +55,18 @@ export const config: WebdriverIO.Config = {
     },
   }],
 
-  onPrepare(cfg, capabilities) {
+  onPrepare(config, capabilities) {
     if (!core.platform.isMacOS && Array.isArray(capabilities)) {
       core.warning(`Safari is not available on ${core.platform.platform}. Removing Safari capabilities.`);
       const safariIndex = capabilities.findIndex(cap => 'browserName' in cap && cap.browserName === 'safari');
       capabilities.splice(safariIndex, 1);
     }
 
-    cfg.runnerEnv = {};
+    config.runnerEnv = {};
     for (const key in defaultRunnerEnvironment) {
       // eslint-disable-next-line n/no-process-env
       if (process.env[key] === undefined) {
-        cfg.runnerEnv[key] = defaultRunnerEnvironment[key];
+        config.runnerEnv[key] = defaultRunnerEnvironment[key];
       }
     }
   },

@@ -41,11 +41,9 @@ export default class AdminBannerCreateComponent {
     const now = Date.now();
     const diff = endDate.getTime() - now;
 
-    if (diff <= 0) {
-      return 'Banner will be disabled immediately.';
-    }
-
-    return `Banner will hide in ${prettyMs(diff, { verbose: true, hideSeconds: true })}`;
+    return diff <= 0
+      ? 'Banner will be disabled immediately.'
+      : `Banner will hide in ${prettyMs(diff, { verbose: true, hideSeconds: true })}`;
   });
 
   readonly bannerModel = signal({

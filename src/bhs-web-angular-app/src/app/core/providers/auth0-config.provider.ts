@@ -9,7 +9,7 @@ export function provideBhsAuth0Config(): EnvironmentProviders {
   return makeEnvironmentProviders([
     provideAppInitializer(() => {
       const environment = inject(APP_ENVIRONMENT);
-      const cfg = inject(AuthClientConfig);
+      const config = inject(AuthClientConfig);
 
       if (!environment.auth0) {
         console.error('Auth0 config not provided via app environment. Authentication will not work.');
@@ -24,7 +24,7 @@ export function provideBhsAuth0Config(): EnvironmentProviders {
         redirect_uri: globalThis.location.origin,
       }, baseConfig.authorizationParams);
 
-      cfg.set({
+      config.set({
         ...baseConfig,
         // Need to use local storage instead of in-memory login due to some browsers' privacy features.
         useRefreshTokens: true,

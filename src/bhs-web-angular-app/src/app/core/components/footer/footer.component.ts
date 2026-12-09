@@ -9,5 +9,5 @@ import { appVersion } from 'src/environments';
   imports: [RouterLink],
 })
 export class FooterComponent {
-  year = appVersion.commitDate.split('-')[0];
+  year = appVersion.commitDate.split('-', 1)[0];
 }

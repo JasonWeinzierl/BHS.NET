@@ -69,7 +69,7 @@ export class AlbumComponent {
       return undefined;
     }
 
-    const previousIndex = currentIndex === 0 ? album.photos.length - 1 : currentIndex - 1;
+    const previousIndex = (currentIndex === 0 ? album.photos.length : currentIndex) - 1;
     const nextIndex = currentIndex === album.photos.length - 1 ? 0 : currentIndex + 1;
     return {
       currentPhoto: album.photos[currentIndex],
@@ -82,6 +82,7 @@ export class AlbumComponent {
     effect(() => {
       if (this.albumResource.hasValue() && this.selectedPhotoIdSignal() && !this.previewSignal()) {
         this.router.navigate(['/not-found'], { replaceUrl: true })
+          // eslint-disable-next-line unicorn/prefer-await
           .catch((error: unknown) => { console.error(error); });
       }
     });

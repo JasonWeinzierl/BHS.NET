@@ -86,6 +86,11 @@ export default defineConfig(gitignore(), {
     ],
     // Conflicts with RxJS: of() !== of(undefined).
     'unicorn/no-useless-undefined': 'off',
+    // Conflicts with zod validators.
+    'unicorn/max-nested-calls': 'off',
+    // Too many false positives.
+    'unicorn/consistent-boolean-name': 'off',
+    'unicorn/no-non-function-verb-prefix': 'off',
     // #endregion General
 
     // #region Rules with TypeScript equivalents
@@ -122,6 +127,11 @@ export default defineConfig(gitignore(), {
       'error',
       'after',
     ],
+
+    // Conflicts with popular style.
+    'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+    // Too opinionated.
+    'unicorn/consistent-class-member-order': 'off',
     // #endregion Stylistic
 
     // #region Imports
@@ -392,6 +402,9 @@ export default defineConfig(gitignore(), {
 
     // All formatting.
     'vitest/padding-around-all': 'error',
+
+    // Mock classes with objects.
+    '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
   },
   // #endregion Unit tests
 }, {

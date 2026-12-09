@@ -13,6 +13,7 @@ const runnerEnvironmentScheme = z.object({
  * Note this function is only safe to call inside runner processes (e.g. test suites)
  * which have the expected environment variables set.
  */
-// eslint-disable-next-line n/no-process-env
-const getRunnerEnvironment = () => runnerEnvironmentScheme.parse(process.env);
-export default getRunnerEnvironment;
+export default function getRunnerEnvironment() {
+  // eslint-disable-next-line n/no-process-env
+  return runnerEnvironmentScheme.parse(process.env);
+}

@@ -27,10 +27,10 @@ function sortByDistance(typoPath: string, dictionary: Array<string>): void {
   const pathsDistance = {} as Record<string, number>;
 
   dictionary.sort((a, b) => {
-    if (!(a in pathsDistance)) {
+    if (!(Object.hasOwn(pathsDistance, a))) {
       pathsDistance[a] = levenshtein(a, typoPath);
     }
-    if (!(b in pathsDistance)) {
+    if (!(Object.hasOwn(pathsDistance, b))) {
       pathsDistance[b] = levenshtein(b, typoPath);
     }
 

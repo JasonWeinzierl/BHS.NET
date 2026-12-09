@@ -1,9 +1,10 @@
+/* eslint-disable unicorn/no-top-level-side-effects */
 import { EnvironmentProviders } from '@angular/core';
 import { Mock, vi } from 'vitest';
 
 // jsdom doesn't implement scrollIntoView.
 if (globalThis.navigator.userAgent.includes('jsdom')) {
-  Object.defineProperties(globalThis.Element.prototype, {
+  Object.defineProperties(Element.prototype, {
     _mockScrollIntoView: {
       writable: true,
       configurable: true,

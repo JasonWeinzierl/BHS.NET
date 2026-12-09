@@ -110,14 +110,17 @@ export class EditBlogEntryFormComponent {
             Math.max(0, Math.round(scrolledElement.scrollTop / sourceMaxScrollTop * targetMaxScrollTop)),
           );
 
-          if (nativeElement.scrollTop !== targetScrollTop) {
-            expectedScrollTops.set(nativeElement, targetScrollTop);
-            nativeElement.scrollTop = targetScrollTop;
+          if (nativeElement.scrollTop === targetScrollTop) {
+            continue;
           }
+
+          expectedScrollTops.set(nativeElement, targetScrollTop);
+          nativeElement.scrollTop = targetScrollTop;
         }
       };
 
       for (const ele of scrollableElements) {
+        // eslint-disable-next-line unicorn/prefer-observer-apis -- TODO
         ele.nativeElement.addEventListener('scroll', scrollListener);
       }
 

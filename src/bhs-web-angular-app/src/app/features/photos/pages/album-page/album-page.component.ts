@@ -57,6 +57,7 @@ export class AlbumPageComponent {
     }
 
     this.router.navigate(commands)
+      // eslint-disable-next-line unicorn/prefer-await
       .catch((error: unknown) => { console.error(error); });
   }
 }

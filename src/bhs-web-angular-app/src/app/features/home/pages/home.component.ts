@@ -20,12 +20,14 @@ export class HomeComponent implements OnInit, OnDestroy {
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- undefined in jsdom tests.
     this.observer = globalThis.IntersectionObserver ? new IntersectionObserver(entries => {
       for (const entry of entries) {
-        // Keep index in sync with current viewport.
-        if (entry.isIntersecting) {
-          this.indexValue = this.carouselItemElements().map(elementReference => elementReference.nativeElement).indexOf(entry.target as HTMLElement);
-          // Don't change too soon after user interaction.
-          this.restartTimer();
+        if (!entry.isIntersecting) {
+          continue;
         }
+
+        // Keep index in sync with current viewport.
+        this.indexValue = this.carouselItemElements().map(elementReference => elementReference.nativeElement).indexOf(entry.target as HTMLElement);
+        // Don't change too soon after user interaction.
+        this.restartTimer();
       }
     }, {
       // Relative to the carousel viewport.
