@@ -28,6 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      version: ${{ steps.gitversion.outputs.fullSemVer }}
 
     steps:
 
@@ -145,6 +147,12 @@ jobs:
         app-name: ${{ env.AZURE_WEBAPP_NAME }}
         package: ${{ env.WEB_PUBLISH_PATH }}
 
+    - name: Wait for the deployed version to respond
+      uses: $/.github/actions/wait-for-deployed-version
+      with:
+        base-url: ${{ vars.CYPRESS_BASE_URL }}
+        version: ${{ needs.build.outputs.version }}
+
 
   e2e-test-stage:
     needs: deploy-stage
@@ -188,6 +196,12 @@ jobs:
       with:
         app-name: ${{ env.AZURE_WEBAPP_NAME }}
         package: ${{ env.WEB_PUBLISH_PATH }}
+
+    - name: Wait for the deployed version to respond
+      uses: $/.github/actions/wait-for-deployed-version
+      with:
+        base-url: ${{ vars.CYPRESS_BASE_URL }}
+        version: ${{ needs.build.outputs.version }}
 
 
   e2e-test-prod:

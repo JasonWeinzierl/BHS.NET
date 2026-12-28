@@ -1,0 +1,37 @@
+name: Wait for deployed version
+description: Polls the site's /version endpoint until it reports the expected version.
+
+inputs:
+  base-url:
+    description: The base URL of the deployed site.
+    required: true
+  version:
+    description: The version the deployed site must report.
+    required: true
+
+runs:
+  using: composite
+  steps:
+  - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+    env:
+      INPUT_BASE_URL: ${{ inputs.base-url }}
+      INPUT_VERSION: ${{ inputs.version }}
+    with:
+      script: |
+        const { setTimeout: sleep } = require('node:timers/promises');
+        const { INPUT_BASE_URL, INPUT_VERSION } = process.env;
+        const deadline = Date.now() + 5 * 60_000;
+
+        let deployedVersion;
+        while (deployedVersion !== INPUT_VERSION) {
+          if (Date.now() > deadline) {
+            core.setFailed(`${INPUT_BASE_URL} did not report version ${INPUT_VERSION} within 5 minutes.`);
+            return;
+          }
+          await sleep(5000);
+          deployedVersion = await fetch(`${INPUT_BASE_URL}/version`, { signal: AbortSignal.timeout(30_000) })
+            .then(response => response.json())
+            .then(body => body.version)
+            .catch(() => undefined);
+          core.info(`Deployed version: ${deployedVersion ?? 'none'}`);
+        }
