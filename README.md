@@ -9,7 +9,7 @@ built on ASP.NET Core, Angular, and MongoDB.
 
 ### Prerequisites
 
-- .NET 10 SDK and Visual Studio 2026
+- .NET 11 SDK
   - `dotnet tool restore`
 - Node.JS 24 and yarn
   - `corepack enable`
