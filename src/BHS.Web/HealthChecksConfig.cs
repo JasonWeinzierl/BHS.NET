@@ -33,7 +33,8 @@ internal sealed class SendGridHealthCheck : IHealthCheck
         var response = await client.GetAsync("https://status.twilio.com/api/v2/status.json", cancellationToken);
 
         if (!response.IsSuccessStatusCode)
-            return HealthCheckResult.Unhealthy(response.ReasonPhrase);
+            // return HealthCheckResult.Unhealthy(response.ReasonPhrase);
+            return HealthCheckResult.Degraded(response.ReasonPhrase); // Don't mark as unhealthy for 3rd party issues.
 
         var statusJson = await response.Content.ReadFromJsonAsync<PartialSendGridStatusJson>(cancellationToken: cancellationToken);
 
@@ -41,9 +42,10 @@ internal sealed class SendGridHealthCheck : IHealthCheck
         return statusJson?.Status.Indicator switch
         {
             SendGridStatusIndicator.None => HealthCheckResult.Healthy(description),
-            SendGridStatusIndicator.Minor => HealthCheckResult.Degraded(description),
-            SendGridStatusIndicator.Maintenance => HealthCheckResult.Degraded(description),
-            _ => HealthCheckResult.Unhealthy(description),
+            // SendGridStatusIndicator.Minor => HealthCheckResult.Degraded(description),
+            // SendGridStatusIndicator.Maintenance => HealthCheckResult.Degraded(description),
+            // _ => HealthCheckResult.Unhealthy(description),
+            _ => HealthCheckResult.Degraded(description), // Don't mark as unhealthy for unknown statuses.
         };
     }
 
