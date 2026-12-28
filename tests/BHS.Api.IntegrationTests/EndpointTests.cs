@@ -30,6 +30,20 @@ public class EndpointTests(BhsWebApplicationFactory<Program> factory) : IClassFi
     }
 
     [Fact]
+    public async Task Version_Ok()
+    {
+        using var response = await _httpClient.GetAsync("/version", TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(response.Headers.CacheControl?.NoStore);
+
+        var version = await response.Content.ReadFromJsonAsync<AppVersion>(TestContext.Current.CancellationToken);
+        Assert.NotNull(version);
+        Assert.Matches(@"^\d+\.\d+\.\d+$", version.Version);
+        Assert.StartsWith(version.Version, version.Info);
+    }
+
+    [Fact]
     public async Task Swagger_Ok()
     {
         using var response = await _httpClient.GetAsync("/api/swagger/index.html", TestContext.Current.CancellationToken);

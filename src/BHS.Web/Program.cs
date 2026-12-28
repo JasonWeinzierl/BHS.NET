@@ -1,4 +1,5 @@
-﻿using BHS.Infrastructure.IoC;
+﻿using BHS.Contracts;
+using BHS.Infrastructure.IoC;
 using BHS.Web;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,6 +43,11 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapGet("/version", (HttpResponse response) =>
+{
+    response.Headers.CacheControl = "no-store";
+    return new AppVersion(AssemblyUtil.SemVer, AssemblyUtil.InformationalVersion);
+});
 
 app.MapFallbackToFile("/index.html");
 
