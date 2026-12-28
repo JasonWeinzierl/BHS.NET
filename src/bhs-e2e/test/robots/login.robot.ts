@@ -1,57 +1,24 @@
-import * as core from '@actions/core';
 import getRunnerEnvironment from '../get-runner-environment';
+import adminPage from '../pageobjects/admin.page';
+
+const REDIRECT_TIMEOUT = 30_000;
 
 class LoginRobot {
+  /**
+   * Finishes on the admin page.
+   */
   async loginFromEnvironmentVariables() {
     const runnerEnvironment = getRunnerEnvironment();
 
-    const baseUrl = browser.options.baseUrl;
-    if (!baseUrl) {
-      throw new Error('baseUrl is not set.');
-    }
+    await adminPage.open();
 
-    await browser.url(baseUrl + '/admin');
-
-    const result = await browser.waitUntil(async () => {
-      const url = await browser.getUrl();
-      if (url.startsWith(`https://${runnerEnvironment.E2E_auth0Domain}/`)) {
-        return 'ready-for-login';
-      }
-      if (await this.isUserLoggedIn(runnerEnvironment.E2E_auth0ClientId)) {
-        return 'logged-in';
-      }
-      await browser.url(baseUrl + '/admin');
-      return false;
-    }, {
-      timeout: 100_000,
-      interval: 1800 + 400 * Math.random(),
-      timeoutMsg: 'Timed out waiting for Auth0 redirect.',
-    });
-
-    if (result === 'logged-in') {
-      core.notice('User is already logged in; skipping.');
-      return;
-    }
-
-    await $('input#username').setValue(runnerEnvironment.E2E_auth0TestUsername);
+    const usernameInput = $('input#username');
+    await usernameInput.waitForExist({ timeout: REDIRECT_TIMEOUT });
+    await usernameInput.setValue(runnerEnvironment.E2E_auth0TestUsername);
     await $('input#password').setValue(runnerEnvironment.E2E_auth0TestPassword);
     await $('button[value=default], button[type=submit]').click();
 
-    await browser.waitUntil(async () => {
-      const url = await browser.getUrl();
-      return url.startsWith(baseUrl);
-    }, { timeoutMsg: 'Timed out waiting for redirect after Auth0 login.' });
-
-    await browser.waitUntil(async () => {
-      return this.isUserLoggedIn(runnerEnvironment.E2E_auth0ClientId);
-    }, { timeoutMsg: 'Timed out waiting for Auth0 to persist to storage.' });
-  }
-
-  private async isUserLoggedIn(auth0ClientId: string): Promise<boolean> {
-    return browser.execute(clientId => {
-      // eslint-disable-next-line n/no-unsupported-features/node-builtins -- this is running in the browser.
-      return localStorage.getItem(`@@auth0spajs@@::${clientId}::@@user@@`) !== null;
-    }, auth0ClientId);
+    await adminPage.self.waitForDisplayed({ timeout: REDIRECT_TIMEOUT });
   }
 }
 export default new LoginRobot();

@@ -4,8 +4,7 @@ import adminPage from '../pageobjects/admin.page';
 import homePage from '../pageobjects/home.page';
 import loginRobot from '../robots/login.robot';
 
-// The site can take a while to start up.
-const WARMUP_TIME = 60_000 + 10_000 * Math.random();
+const COLD_START_TIMEOUT = 60_000;
 
 describe('liveness', () => {
   it('should pass the health check', async () => {
@@ -30,16 +29,13 @@ describe('liveness', () => {
     if (body === 'Degraded') {
       core.warning('The health check reports Degraded.');
     }
-  }, WARMUP_TIME);
+  }, COLD_START_TIMEOUT);
 
   it('should login and logout', async () => {
     await loginRobot.loginFromEnvironmentVariables();
 
-    // Go to Admin page after login.
-    await adminPage.open();
-
     await adminPage.logoutLink.click();
 
     await expect(homePage.self).toBeDisplayed();
-  }, 121_000);
+  });
 });
