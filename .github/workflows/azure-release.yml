@@ -150,7 +150,7 @@ jobs:
     needs: deploy-stage
     permissions:
       contents: read
-    uses: ./.github/workflows/e2e.yml
+    uses: $/.github/workflows/e2e.yml
     with:
       environment: staging
       bail: true
@@ -194,7 +194,7 @@ jobs:
     needs: deploy-prod
     permissions:
       contents: read
-    uses: ./.github/workflows/e2e.yml
+    uses: $/.github/workflows/e2e.yml
     with:
       environment: production
       bail: true
