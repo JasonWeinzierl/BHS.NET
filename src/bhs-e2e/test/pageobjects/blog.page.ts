@@ -19,7 +19,7 @@ class BlogPage extends Page {
   }
 
   async getFirstPost(): Promise<PostCardPage> {
-    const firstPostTestId = await $('app-post-card')
+    const firstPostTestId = await $$('app-post-card')[0]
       .getAttribute('data-testid');
 
     if (!firstPostTestId) {
