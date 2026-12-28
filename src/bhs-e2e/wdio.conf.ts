@@ -84,6 +84,6 @@ export const config: WebdriverIO.Config = {
   jasmineOpts: {
     defaultTimeoutInterval: 120_000,
     stopOnSpecFailure: true,
-    stopSpecOnExpectationFailure: true,
+    oneFailurePerSpec: true,
   },
 };
