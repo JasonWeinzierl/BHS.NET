@@ -1,4 +1,5 @@
-﻿using BHS.Contracts;
+﻿using System.Net;
+using BHS.Contracts;
 using BHS.Domain.Notifications;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -58,10 +59,10 @@ public class ContactUsService : IContactUsService
 <p>The following message has been submitted to the Belton Historical Society:</p>
 
 <p>
-Name: {newAlert.Name}<br>
-Email Address: {newAlert.EmailAddress}<br>
+Name: {WebUtility.HtmlEncode(newAlert.Name)}<br>
+Email Address: {WebUtility.HtmlEncode(newAlert.EmailAddress)}<br>
 Message:<br>
-{userMessage}
+{WebUtility.HtmlEncode(userMessage)}
 </p>
 
 <p><i>Submitted on {submitTime:dddd, d MMMM yyyy HH:mm:ss zzz} .</i></p>",
