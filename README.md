@@ -1,5 +1,9 @@
 # BHS.NET
 
+> [!WARNING]
+> Archived.
+> This app is no longer live; see <https://github.com/JasonWeinzierl/bhs-astro> for its successor.
+
 The [Belton Historical Society website](https://www.beltonhistoricalsociety.org/),
 built on ASP.NET Core, Angular, and MongoDB.
 
